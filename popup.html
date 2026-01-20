@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inbox Cleaner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Inbox Cleaner</h1>
+    </header>
+
+    <!-- Gmail Required Section -->
+    <section id="gmail-required-section" class="section hidden">
+      <div class="gmail-notice">
+        <p><strong>Gmail Required</strong></p>
+        <p>Please open Gmail to use this extension.</p>
+        <button id="open-gmail-btn" class="btn btn-primary">
+          Open Gmail
+        </button>
+        <button id="refresh-btn" class="btn btn-secondary" style="margin-top: 8px;">
+          Refresh
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Section -->
+    <section id="main-section" class="section hidden">
+      <!-- Status Toggle -->
+      <div class="setting-row">
+        <label for="enabled-toggle">Auto-cleanup enabled</label>
+        <input type="checkbox" id="enabled-toggle" class="toggle">
+      </div>
+
+      <!-- Categories -->
+      <div class="category-settings">
+        <h3>Categories to clean</h3>
+
+        <div class="category-row">
+          <input type="checkbox" id="cat-promotions" data-category="Promotions">
+          <label for="cat-promotions">Promotions</label>
+          <span class="count" id="count-promotions">-</span>
+          <input type="number" id="days-promotions" min="1" max="365" value="90" class="days-input">
+          <span class="days-label">days</span>
+        </div>
+
+        <div class="category-row">
+          <input type="checkbox" id="cat-social" data-category="Social">
+          <label for="cat-social">Social</label>
+          <span class="count" id="count-social">-</span>
+          <input type="number" id="days-social" min="1" max="365" value="90" class="days-input">
+          <span class="days-label">days</span>
+        </div>
+
+        <div class="category-row">
+          <input type="checkbox" id="cat-forums" data-category="Forums">
+          <label for="cat-forums">Forums</label>
+          <span class="count" id="count-forums">-</span>
+          <input type="number" id="days-forums" min="1" max="365" value="90" class="days-input">
+          <span class="days-label">days</span>
+        </div>
+
+        <div class="category-row">
+          <input type="checkbox" id="cat-updates" data-category="Updates">
+          <label for="cat-updates">Updates</label>
+          <span class="count" id="count-updates">-</span>
+          <input type="number" id="days-updates" min="1" max="365" value="90" class="days-input">
+          <span class="days-label">days</span>
+        </div>
+      </div>
+
+      <!-- Batch Delete Option -->
+      <div class="batch-settings">
+        <div class="setting-row">
+          <label for="batch-toggle">Batch delete when exceeds</label>
+          <input type="checkbox" id="batch-toggle" class="toggle">
+        </div>
+        <div class="setting-row" id="batch-threshold-row">
+          <label for="batch-threshold">Threshold</label>
+          <input type="number" id="batch-threshold" min="50" max="1000" value="100" class="threshold-input">
+          <span>emails</span>
+        </div>
+      </div>
+
+      <!-- Schedule -->
+      <div class="schedule-settings">
+        <div class="setting-row">
+          <label for="interval-hours">Run every</label>
+          <select id="interval-hours">
+            <option value="1">1 hour</option>
+            <option value="6">6 hours</option>
+            <option value="12">12 hours</option>
+            <option value="24" selected>24 hours</option>
+            <option value="168">Weekly</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button id="run-now-btn" class="btn btn-primary">Run Now</button>
+        <button id="save-btn" class="btn btn-secondary">Save Settings</button>
+      </div>
+      <div class="actions" style="margin-top: 8px;">
+        <button id="reset-btn" class="btn btn-secondary" style="font-size: 12px;">Reset to Defaults</button>
+      </div>
+
+      <!-- Progress -->
+      <div id="progress-section" class="progress-section hidden">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="progress-text">Processing...</p>
+      </div>
+
+      <!-- Last Run -->
+      <div id="last-run-section" class="last-run hidden">
+        <h4>Last Run</h4>
+        <p id="last-run-time"></p>
+        <p id="last-run-result"></p>
+      </div>
+    </section>
+
+    <!-- Error Section -->
+    <div id="error-section" class="error hidden">
+      <p id="error-message"></p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

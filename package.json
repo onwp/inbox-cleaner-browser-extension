@@ -1,0 +1,41 @@
+{
+  "name": "inbox-cleaner-extension",
+  "version": "1.0.0",
+  "description": "Gmail inbox cleaner browser extension",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "NODE_OPTIONS='--experimental-vm-modules' jest",
+    "test:unit": "NODE_OPTIONS='--experimental-vm-modules' jest --testPathPattern=tests/unit",
+    "test:e2e": "NODE_OPTIONS='--experimental-vm-modules' jest --testPathPattern=tests/e2e",
+    "test:coverage": "NODE_OPTIONS='--experimental-vm-modules' jest --coverage",
+    "test:watch": "NODE_OPTIONS='--experimental-vm-modules' jest --watch"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "roots": [
+      "<rootDir>/tests"
+    ],
+    "moduleFileExtensions": [
+      "js",
+      "json"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/tests/setup.js"
+    ],
+    "transform": {},
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "*.js",
+      "!jest.config.js"
+    ],
+    "coverageDirectory": "coverage",
+    "verbose": true
+  }
+}
